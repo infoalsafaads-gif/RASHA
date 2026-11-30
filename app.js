@@ -1,39 +1,406 @@
-'use strict';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-// Replace blank values with Rasha's verified contact details before launch.
-const CONTACT={email:'',phone:'',whatsapp:'',instagram:''};
-const keys='skip home about services work process contact start top explore footerLine chatTitle chatLocal ask heroTag heroCaption viewWork aboutTag aboutTitle aboutBody seeServices servicesTag servicesTitle servicesBody workTag workTitle allWork sampleNote processTag processTitle processBody whyTag whyTitle contactTag contactTitle contactBody contactNotice name email service details namePlaceholder detailsPlaceholder copyBrief formNote portfolioTitle portfolioBody welcome enter all copied copyFailed chatWelcome chatUnknown request sample detailLabel'.split(' ');
-const rows={
-ar:['انتقلي إلى المحتوى','الرئيسية','عن رشا','الخدمات','الأعمال','آلية العمل','تواصل','ابدئي مشروعك','العودة للأعلى ↑','استكشفي','تصميم يحمل فكرة. وهوية تحكي قصة.','مساعد رشا','دليل آلي للخدمات · بدون اتصال خارجي','اكتبي سؤالك...','استوديو إبداعي مستقل','هوية بصرية • اتجاه إبداعي','شاهدي الأعمال ↗','01 / عن الاستوديو','الجمال يبدأ من فكرة واضحة.','رشا مساحة للتصميم الإبداعي، تجمع بين البساطة والجرأة لصناعة لغة بصرية تعبّر عن شخصية كل مشروع. التركيز على الفكرة، التناسق، والتفاصيل التي تصنع الفرق.','اكتشفي الخدمات ↗','02 / ماذا نصمّم','خدمات إبداعية متكاملة.','حلول تصميم منسجمة، تبدأ من الهوية وتصل إلى كل نقطة تواصل مع جمهورك.','03 / مختارات من المعرض','أعمال برؤية مختلفة.','كل الأعمال ↗','الأعمال المعروضة حالياً نماذج تصميم تصورية قابلة للاستبدال بأعمال رشا الفعلية.','04 / من الفكرة إلى التنفيذ','كيف يصبح المشروع حقيقة؟','خطوات واضحة لتنظيم التجربة الإبداعية من البداية حتى التسليم.','05 / فلسفة التصميم','التفاصيل تصنع الفرق.','06 / لنعمل معاً','مشروعك القادم يبدأ هنا.','أخبرينا عن فكرتك، ونظّمي تفاصيل طلب التصميم في مكان واحد.','بيانات التواصل الرسمية لم تُضف بعد. يمكنك تجهيز طلبك ونسخه.','الاسم','البريد الإلكتروني','نوع الخدمة','تفاصيل المشروع','اسمك','الفكرة، الأهداف، والتوقيت المتوقع...','تجهيز الطلب ونسخه ↗','النموذج لا يرسل البيانات تلقائياً ولا يخزنها على خادم.','معرض الأعمال.','تصفّحي التصاميم حسب نوع المشروع، وافتحي أي عمل للاطلاع على فكرته وتفاصيله.','أهلاً بك في عالم رشا.','دخول الموقع ↗','الكل','تم نسخ طلبك.','الطلب جاهز، يمكنك نسخه يدوياً.','أهلاً! يمكنني توضيح الخدمات وآلية العمل وطلب التصميم.','يمكنك الاطلاع على الخدمات ومعرض الأعمال، أو تجهيز طلب عبر قسم التواصل.','طلب تصميم','نموذج تصوري','فكرة التصميم'],
-en:['Skip to content','Home','About','Services','Portfolio','Process','Contact','Start a project','Back to top ↑','Explore','Design with meaning. Identity with a story.','Rasha assistant','Local service guide · no external connection','Type your question...','Independent creative studio','Visual identity • Creative direction','View portfolio ↗','01 / About the studio','Beauty begins with a clear idea.','Rasha is a creative design space combining simplicity and boldness to develop a visual language for each project. A focus on ideas, harmony and meaningful details.','Explore services ↗','02 / What we design','Complete creative services.','Cohesive design solutions, from brand identity to every audience touchpoint.','03 / Selected work','Work with a different perspective.','All projects ↗','The current gallery contains conceptual design samples, ready to be replaced with Rasha’s actual work.','04 / From idea to execution','How a project comes to life.','Clear steps to organize the creative experience from the first idea to delivery.','05 / Design philosophy','Details make the difference.','06 / Let’s work together','Your next project starts here.','Tell us about your idea and organize your design brief in one place.','Official contact details are not yet added. You can prepare and copy your brief.','Name','Email','Service','Project details','Your name','Idea, goals and expected timeline...','Prepare and copy brief ↗','This form does not automatically send or store data on a server.','Selected portfolio.','Browse by project type and open any work to explore its concept and details.','Welcome to Rasha’s creative world.','Enter studio ↗','All','Your brief was copied.','Your brief is ready to copy manually.','Hello! I can explain services, the process and design requests.','Explore the services and portfolio or prepare a brief in the contact section.','Design request','Concept sample','Design concept'],
-zh:['跳至内容','首页','关于','服务','作品集','流程','联系','开始项目','返回顶部 ↑','探索','有意义的设计，有故事的品牌。','Rasha 助手','本地服务指南 · 无外部连接','输入你的问题…','独立创意工作室','视觉识别 • 创意方向','浏览作品 ↗','01 / 关于工作室','美始于清晰的想法。','Rasha 是一个创意设计空间，结合简约与大胆，为每个项目建立独特的视觉语言，注重构思、协调与细节。','探索服务 ↗','02 / 设计服务','完整的创意服务。','从品牌形象到各个传播触点，提供统一的设计方案。','03 / 精选作品','以不同视角创作。','全部作品 ↗','当前展示的是概念设计示例，可替换为 Rasha 的真实作品。','04 / 从创意到执行','项目如何实现？','清晰的创意流程，从初步构思到交付。','05 / 设计理念','细节成就差异。','06 / 一起合作','你的下一个项目从这里开始。','分享你的创意，并整理设计需求。','尚未添加正式联系方式。你可以准备并复制需求。','姓名','电子邮件','服务类型','项目详情','你的姓名','构思、目标及预期时间…','准备并复制需求 ↗','此表单不会自动发送数据或在服务器上保存数据。','精选作品集。','按项目类型浏览，打开作品了解设计理念。','欢迎来到 Rasha 的创意世界。','进入网站 ↗','全部','需求已复制。','需求已准备好，可以手动复制。','你好！我可以介绍服务、流程和设计需求。','请浏览服务和作品集，或在联系部分准备需求。','设计需求','概念示例','设计理念']};
-const T=Object.fromEntries(Object.entries(rows).map(([l,v])=>[l,Object.fromEntries(keys.map((k,i)=>[k,v[i]]))]));
-const data={
-ar:{slides:[['أفكار تتحوّل إلى','هويّة.','تصميم جرافيكي وهوية بصرية بتفاصيل مدروسة، من الفكرة الأولى إلى اللمسة الأخيرة.'],['علامتك تستحق','التميّز.','نحوّل شخصية مشروعك إلى لغة بصرية متناسقة وقابلة للتطبيق.'],['كل تفصيل له','معنى.','تصاميم رقمية ومطبوعات تجمع بين وضوح الرسالة وجمال التكوين.']],services:[['الهوية البصرية','الشعارات والألوان والخطوط وأنظمة الهوية.'],['تصميم السوشال ميديا','منشورات وقوالب وحملات رقمية متناسقة.'],['تصميم المطبوعات','بروشورات، بطاقات، ملصقات وتغليف.'],['الاتجاه الإبداعي','تطوير الفكرة والمزاج البصري ونمط التواصل.']],steps:[['الاكتشاف','فهم المشروع والجمهور والهدف.'],['الفكرة','تحديد الاتجاه البصري وتجهيز التصورات.'],['التطوير','صقل التصميم بناءً على الملاحظات.'],['التسليم','تنظيم الملفات النهائية بحسب الاتفاق.']],why:[['رؤية واضحة','لكل قرار بصري سبب يخدم الفكرة.'],['تناسق بصري','نظام تصميم موحّد عبر الاستخدامات المختلفة.'],['اهتمام بالتفاصيل','من الحروف والألوان إلى المساحات والتوازن.']],projects:[['هوية Bloom','هوية نباتية ناعمة بخطوط تحريرية وتكوين بسيط.'],['حملة Forma','اتجاه رقمي هندسي بألوان جريئة.'],['تغليف Maison','مفهوم تغليف راقٍ يعتمد على التباين الطباعي.'],['هوية Luma','هوية مرنة تجمع الدفء مع الحداثة.'],['حملة Aura','نظام بصري رقمي يوازن بين الفراغ واللون.'],['مطبوعات Atelier','تكوين طباعي تحريري مستوحى من المجلات.']],cats:['هوية بصرية','تصميم رقمي','مطبوعات'],questions:['ما الخدمات؟','كيف آلية العمل؟','كيف أطلب تصميماً؟','كم السعر؟'],answers:['الخدمات تشمل الهوية البصرية والسوشال ميديا والمطبوعات والاتجاه الإبداعي.','الخطوات: اكتشاف الاحتياج، وضع الفكرة، التطوير ثم التسليم بحسب الاتفاق.','جهزي طلبك في قسم التواصل وانسخيه. لم تتم إضافة بيانات التواصل الرسمية بعد.','لا توجد أسعار منشورة حالياً. يتحدد نطاق العمل والسعر بعد معرفة تفاصيل المشروع.']},
-en:{slides:[['Ideas become','identity.','Graphic design and thoughtful visual identities, from the first idea to the final detail.'],['Your brand deserves','distinction.','Turn the personality of your project into a coherent, practical visual language.'],['Every detail has','meaning.','Digital design and print that balance clarity and visual beauty.']],services:[['Brand identity','Logos, colors, typography and identity systems.'],['Social media design','Cohesive posts, templates and digital campaigns.'],['Print design','Brochures, cards, posters and packaging.'],['Creative direction','Concept development, mood and visual communication.']],steps:[['Discover','Understand the project, audience and goal.'],['Concept','Define the visual direction and initial ideas.'],['Develop','Refine designs through feedback.'],['Deliver','Organize final files according to the agreement.']],why:[['Clear vision','Every visual decision serves the concept.'],['Visual consistency','A unified design system across different applications.'],['Attention to detail','From type and colors to spacing and balance.']],projects:[['Bloom identity','A soft botanical identity with editorial type and simple composition.'],['Forma campaign','A geometric digital direction with bold colors.'],['Maison packaging','A refined packaging concept built on typographic contrast.'],['Luma identity','A flexible identity combining warmth and modernity.'],['Aura campaign','A digital system balancing negative space and color.'],['Atelier print','Editorial print composition inspired by magazines.']],cats:['Brand identity','Digital design','Print'],questions:['What services?','What is the process?','How do I request design?','How much?'],answers:['Services include brand identity, social media design, print and creative direction.','Discover, concept, develop and deliver according to the agreement.','Prepare and copy your brief in the contact section. Official contact details have not been added yet.','No prices are published. Scope and pricing depend on the project brief.']},
-zh:{slides:[['让创意成为','品牌识别。','从最初的想法到最终细节，提供精心构思的平面设计与视觉识别。'],['让你的品牌','与众不同。','将项目个性转化为统一且实用的视觉语言。'],['每个细节都有','意义。','兼具清晰表达与视觉美感的数字设计和印刷设计。']],services:[['品牌识别','标志、色彩、字体与品牌系统。'],['社交媒体设计','统一的帖子、模板与数字宣传。'],['印刷设计','宣传册、名片、海报与包装。'],['创意方向','创意构思、视觉情绪与传播风格。']],steps:[['探索','了解项目、受众和目标。'],['构思','确定视觉方向和初步方案。'],['发展','根据反馈完善设计。'],['交付','按约定整理最终文件。']],why:[['清晰构思','每个视觉决定都服务于创意。'],['视觉统一','在不同应用中保持设计一致性。'],['关注细节','从字体和颜色到空间与平衡。']],projects:[['Bloom 品牌识别','柔和植物风格与简洁排版。'],['Forma 宣传','大胆色彩的几何数字设计。'],['Maison 包装','以字体对比为基础的精致包装概念。'],['Luma 品牌识别','兼具温暖和现代感的灵活品牌系统。'],['Aura 宣传','平衡留白与色彩的数字视觉系统。'],['Atelier 印刷','受杂志启发的编辑式排版。']],cats:['品牌识别','数字设计','印刷设计'],questions:['有哪些服务？','流程是什么？','如何提出设计需求？','价格是多少？'],answers:['服务包括品牌识别、社交媒体设计、印刷设计和创意方向。','探索需求、构思、发展方案，然后按约定交付。','在联系部分准备并复制需求。尚未添加正式联系方式。','目前没有公开价格。价格取决于项目范围和需求。']}};
-const designs=[['BLOOM','BOTANICAL IDENTITY',0,'#ddc9bb','#664333'],['forma.','DIGITAL CAMPAIGN',1,'#bd605b','#fff4e8'],['MAISON','PACKAGING CONCEPT',2,'#34313d','#f3dbcd'],['Luma','VISUAL IDENTITY',0,'#e7c2a1','#664133'],['AURA','DIGITAL SYSTEM',1,'#b7b3ca','#3e354f'],['atelier','EDITORIAL PRINT',2,'#d2c4a9','#473c31']];
-let lang='ar',theme='light',slide=0,filter=-1,paused=false,timer,toastTimer;
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-function get(k){try{return localStorage.getItem('rasha-'+k)}catch{return null}}
-function put(k,v){try{localStorage.setItem('rasha-'+k,v)}catch{}}
-const t=k=>T[lang][k]||k;
-function art(i){const d=designs[i];return '<div class="project-art" style="background:'+d[3]+';color:'+d[4]+'"><span class="art-num">RS / 0'+(i+1)+'</span><strong>'+d[0]+'</strong><small>'+d[1]+'</small></div>'}
-function gallery(){if(!$('#projectsGrid'))return;$('#filters').innerHTML=[t('all'),...data[lang].cats].map((s,i)=>'<button type="button" data-filter="'+(i-1)+'" class="'+(filter===i-1?'active':'')+'" aria-pressed="'+(filter===i-1)+'">'+s+'</button>').join('');$('#projectsGrid').innerHTML=designs.map((d,i)=>filter!==-1&&d[2]!==filter?'':'<button type="button" class="project" data-project="'+i+'">'+art(i)+'<div class="project-caption"><div><h3>'+data[lang].projects[i][0]+'</h3><p>'+data[lang].cats[d[2]]+' · '+t('sample')+'</p></div><span aria-hidden="true">↗</span></div></button>').join('');$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=Number(b.dataset.filter);gallery();$('#filters [data-filter="'+filter+'"]').focus()});$$('[data-project]').forEach(b=>b.onclick=()=>openProject(Number(b.dataset.project)))}
-function openProject(i){const d=designs[i];$('#projectDetail').innerHTML=art(i)+'<div class="detailcopy"><div class="eyebrow">'+t('sample')+' · '+data[lang].cats[d[2]]+'</div><h2>'+data[lang].projects[i][0]+'</h2><p>'+data[lang].projects[i][1]+'</p><a class="button primary" href="./#contact">'+t('start')+'</a></div>';$('#projectDialog').showModal();$('#projectDetail a').onclick=()=>$('#projectDialog').close()}
-function renderSlide(){if(!$('#heroTitle'))return;const s=data[lang].slides[slide];$('#heroTitle').innerHTML=s[0]+' <em>'+s[1]+'</em>';$('#heroDescription').textContent=s[2];$('#heroVisual').dataset.slide=slide;$('#slideCount').textContent='0'+(slide+1)+' / 03';$('#visualIndex').textContent='0'+(slide+1);$$('#slideDots button').forEach((b,i)=>{b.classList.toggle('active',i===slide);b.setAttribute('aria-pressed',String(i===slide))})}
-function changeSlide(i){slide=(i+3)%3;renderSlide()}
-function clock(){clearInterval(timer);if(!paused&&!motion.matches&&$('#heroTitle'))timer=setInterval(()=>changeSlide(slide+1),6500)}
-function renderSections(){const d=data[lang];if($('#serviceGrid')){$('#serviceGrid').innerHTML=d.services.map((s,i)=>'<article class="service"><span class="glyph" aria-hidden="true">'+['✳','◈','▤','◎'][i]+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a href="#contact" data-service="'+i+'">'+t('start')+' ↗</a></article>').join('');const select=$('#briefService'),prev=select.value;select.innerHTML=d.services.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join('');if(prev)select.value=prev;$$('[data-service]').forEach(a=>a.onclick=()=>select.value=a.dataset.service);$('#processGrid').innerHTML=d.steps.map((s,i)=>'<article class="step"><strong>0'+(i+1)+'</strong><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('');$('#whyGrid').innerHTML=d.why.map(s=>'<article class="whyitem"><span>✳</span><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div></article>').join('')}}
-function contacts(){const c=$('#contactLinks');if(!c)return;c.replaceChildren();const links=[[CONTACT.email,'mailto:'+CONTACT.email,t('email')],[CONTACT.phone,'tel:'+CONTACT.phone,CONTACT.phone],[CONTACT.whatsapp,'https://wa.me/'+CONTACT.whatsapp.replace(/\D/g,''),'WhatsApp'],[CONTACT.instagram,CONTACT.instagram,'Instagram']];for(const [v,href,label] of links){if(!v)continue;const a=document.createElement('a');a.href=href;a.textContent=label;c.append(a)}$('#contactNotice').hidden=links.some(x=>x[0])}
-function applyLang(l){lang=T[l]?l:'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(document.body.dataset.page==='portfolio'?t('work'):(lang==='ar'?'رشا':'Rasha'))+' | Rasha Design Studio';$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$$('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});put('lang',lang);renderSlide();renderSections();gallery();contacts();renderQuick();if($('#chatLog')){$('#chatLog').replaceChildren();bubble(t('chatWelcome'),'bot')}setTheme(theme)}
-function setTheme(v){theme=v==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;$('#theme').textContent=theme==='dark'?'☀':'☾';$('#theme').setAttribute('aria-pressed',String(theme==='dark'));$('#theme').setAttribute('aria-label',lang==='ar'?'تبديل المظهر':lang==='zh'?'切换主题':'Toggle theme');put('theme',theme)}
-function setMenu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open))}
-function bubble(text,who){const e=document.createElement('div');e.className='bubble '+who;e.textContent=text;$('#chatLog').append(e);$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
-function chatAnswer(q){const x=q.toLowerCase();const i=data[lang].questions.indexOf(q);if(i>=0)return data[lang].answers[i];if(/price|cost|budget|سعر|تكلف|أسعار|كم|价格|费用/.test(x))return data[lang].answers[3];if(/contact|request|order|email|طلب|تواصل|واتس|联系|需求/.test(x))return data[lang].answers[2];if(/process|step|time|مدة|خطوات|آلية|كيف|流程/.test(x))return data[lang].answers[1];if(/service|logo|brand|design|خدم|شعار|هوية|تصميم|服务|设计/.test(x))return data[lang].answers[0];return t('chatUnknown')}
-function send(q){q=q.trim();if(!q)return;bubble(q,'user');bubble(chatAnswer(q),'bot')}
-function renderQuick(){$('#quick').innerHTML=data[lang].questions.map((q,i)=>'<button type="button" data-q="'+i+'">'+q+'</button>').join('');$$('[data-q]').forEach(b=>b.onclick=()=>send(data[lang].questions[Number(b.dataset.q)]))}
-function chatOpen(v){$('#chat').hidden=!v;$('#chatLaunch').setAttribute('aria-expanded',String(v));if(v)$('#chatInput').focus();else $('#chatLaunch').focus()}
-function notify(s){$('#toast').textContent=s;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,3000)}
-$('#year').textContent=new Date().getFullYear();theme=get('theme')||'light';$$('[data-lang]').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));$('#theme').onclick=()=>setTheme(theme==='dark'?'light':'dark');$('#menu').onclick=()=>setMenu(!$('#nav').classList.contains('open'));$$('#nav a').forEach(a=>a.onclick=()=>setMenu(false));$('#closeProject').onclick=()=>$('#projectDialog').close();$('#projectDialog').addEventListener('click',e=>{if(e.target===$('#projectDialog'))$('#projectDialog').close()});$('#chatLaunch').onclick=()=>chatOpen($('#chat').hidden);$('#chatClose').onclick=()=>chatOpen(false);$('#chatForm').onsubmit=e=>{e.preventDefault();send($('#chatInput').value);$('#chatInput').value=''};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#chat').hidden)chatOpen(false);setMenu(false)}});if($('#heroTitle')){$('#slideDots').innerHTML=[0,1,2].map(i=>'<button type="button" data-slide="'+i+'" aria-label="Slide '+(i+1)+'"></button>').join('');$$('[data-slide]').forEach(b=>b.onclick=()=>{changeSlide(Number(b.dataset.slide));clock()});$('#prevSlide').onclick=()=>{changeSlide(slide-1);clock()};$('#nextSlide').onclick=()=>{changeSlide(slide+1);clock()};$('#pauseSlide').onclick=()=>{paused=!paused;$('#pauseSlide').textContent=paused?'▶':'Ⅱ';$('#pauseSlide').setAttribute('aria-pressed',String(paused));clock()};motion.addEventListener('change',clock);$('#brief').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const s=[t('request'),t('name')+': '+f.get('name'),t('email')+': '+f.get('email'),t('service')+': '+data[lang].services[Number(f.get('service'))][0],t('details')+': '+f.get('details')].join('\n');$('#briefOutput').textContent=s;$('#briefOutput').hidden=false;try{await navigator.clipboard.writeText(s);notify(t('copied'))}catch{notify(t('copyFailed'))}};const w=$('#welcome');if(!get('welcome')&&!location.hash&&!motion.matches&&w.showModal){w.showModal();put('welcome','1');setTimeout(()=>{if(w.open)w.close()},2000);$('#skipWelcome').onclick=()=>w.close()}}
-applyLang(get('lang')||'ar');clock();
+var T = {
+  "ar": {
+    "brand": "رشا",
+    "n0": "الرئيسية",
+    "n1": "من نحن",
+    "n2": "خدماتنا",
+    "n3": "مشاريعنا",
+    "n4": "أعمالنا",
+    "n5": "لماذا رشا",
+    "n6": "تواصل معنا",
+    "kick": "تصميم · إبداع · هوية",
+    "h1": "تصميم جرافيكي وهويات بصرية",
+    "hsub": "رشا للتصميم الجرافيكي، رؤية إبداعية تجمع بين جمال التصميم ووضوح الرسالة، من الهوية البصرية إلى المحتوى الرقمي والمطبوعات.",
+    "aT": "رشا للتصميم",
+    "aP": "مساحة إبداعية لتطوير الهويات البصرية وتصميم المحتوى الرقمي والمطبوعات. نبدأ بفهم فكرة المشروع ونحوّلها إلى لغة بصرية متناسقة.",
+    "s1": "مجالات إبداعية",
+    "s2": "لغات للموقع",
+    "sT": "خدماتنا",
+    "v1t": "تصميم الهوية البصرية",
+    "v1p": "تصميم الشعارات والألوان والخطوط لتكوين هوية متكاملة.",
+    "v2t": "تصميم السوشال ميديا",
+    "v2p": "تصاميم المنشورات والقصص والقوالب والحملات الرقمية.",
+    "v3t": "تصميم المطبوعات والتغليف",
+    "v3p": "تصميم البروشورات والبطاقات والملصقات ومفاهيم التغليف.",
+    "v4t": "الاتجاه الإبداعي",
+    "v4p": "تطوير الفكرة والأسلوب البصري وتصميم تجربة متناسقة للمشروع.",
+    "pT": "مشاريع وتصاميم",
+    "pP": "نماذج تصورية توضح مجالات التصميم وليست أعمال عملاء فعلية.",
+    "p1": "هوية Bloom",
+    "p2": "حملة Forma",
+    "p3": "تغليف Maison",
+    "p4": "هوية Luma",
+    "bT": "أعمالنا الإبداعية",
+    "bP": "مجالات التصميم التي تجمع بين الإبداع والتطبيق.",
+    "rT": "الهويات البصرية",
+    "ramiTwo": "المحتوى الإبداعي",
+    "b1": "مجال التصميم الأول",
+    "b1p": "شعارات وهويات وأنظمة بصرية متكاملة.",
+    "b2": "مجال التصميم الثاني",
+    "b2p": "تصاميم رقمية ومطبوعات وتغليف.",
+    "mgr": "تصميم برؤية رشا",
+    "wT": "لماذا رشا",
+    "w1t": "فكرة واضحة",
+    "w1p": "كل قرار بصري يخدم هدف المشروع.",
+    "w2t": "هوية متناسقة",
+    "w2p": "تصميم موحّد عبر جميع الاستخدامات.",
+    "w3t": "اهتمام بالتفاصيل",
+    "w3p": "من الألوان والخطوط إلى التكوين واللمسات النهائية.",
+    "cT": "تواصل معنا",
+    "cP": "لطلب تصميم أو الاستفسار عن الخدمات تواصل عبر الهاتف أو واتساب.",
+    "ph": "اتصل بنا",
+    "em": "واتساب",
+    "foot": "© 2026 رشا. جميع الحقوق محفوظة.",
+    "skipWelcome": "تخطّي الترحيب",
+    "topline": "رشا للتصميم الجرافيكي والهويات البصرية",
+    "quote": "استفسر",
+    "serviceIntro": "من الهوية البصرية إلى المحتوى الرقمي والمطبوعات.",
+    "routeTitle": "من الفكرة إلى التصميم",
+    "routeText": "نبدأ بفهم احتياجات المشروع ونطوّر الفكرة ثم نصمم ونراجع حتى التسليم وفق الاتفاق.",
+    "menuLabel": "القائمة",
+    "dayMode": "الوضع النهاري",
+    "nightMode": "الوضع الليلي",
+    "photoNote": "نموذج تصميم توضيحي",
+    "photosNote": "الأعمال نماذج تصورية توضيحية",
+    "aisleAlt": "نموذج هوية Bloom",
+    "chipsAlt": "نموذج حملة Forma",
+    "seedsAlt": "نموذج تغليف Maison",
+    "snacksAlt": "نموذج هوية Luma",
+    "branchOneAlt": "نموذج هوية بصرية",
+    "branchTwoAlt": "نموذج محتوى رقمي",
+    "skipContent": "انتقل إلى المحتوى",
+    "exploreServices": "استكشف خدماتنا",
+    "viewProducts": "استكشف معرض الأعمال",
+    "viewBranches": "تعرّف على أعمالنا",
+    "viewImage": "عرض الصورة",
+    "backTop": "العودة للأعلى",
+    "china": "الفكرة",
+    "palestine": "التنفيذ",
+    "portfolioTitle": "معرض الأعمال"
+  },
+  "en": {
+    "brand": "Rasha",
+    "n0": "Home",
+    "n1": "About",
+    "n2": "Services",
+    "n3": "Projects",
+    "n4": "Our work",
+    "n5": "Why Rasha",
+    "n6": "Contact",
+    "kick": "Design · Creativity · Identity",
+    "h1": "Graphic design and visual identities",
+    "hsub": "Rasha Graphic Design combines thoughtful creativity and clear communication, from visual identity to digital content and print.",
+    "aT": "Rasha Design",
+    "aP": "A creative space for visual identities, digital content and print. We begin with the project idea and develop a coherent visual language.",
+    "s1": "Creative areas",
+    "s2": "Website languages",
+    "sT": "Our services",
+    "v1t": "Brand identity",
+    "v1p": "Logos, colors and typography for a cohesive identity.",
+    "v2t": "Social media design",
+    "v2p": "Posts, stories, templates and digital campaigns.",
+    "v3t": "Print and packaging design",
+    "v3p": "Brochures, cards, posters and packaging concepts.",
+    "v4t": "Creative direction",
+    "v4p": "Concept development, visual direction and a cohesive experience.",
+    "pT": "Projects and design",
+    "pP": "Conceptual design samples illustrating service areas; not actual client work.",
+    "p1": "Bloom identity",
+    "p2": "Forma campaign",
+    "p3": "Maison packaging",
+    "p4": "Luma identity",
+    "bT": "Our creative work",
+    "bP": "Design disciplines combining creativity and practical application.",
+    "rT": "Visual identities",
+    "ramiTwo": "Creative content",
+    "b1": "Design discipline one",
+    "b1p": "Logos, identities and cohesive visual systems.",
+    "b2": "Design discipline two",
+    "b2p": "Digital design, print and packaging.",
+    "mgr": "Design with Rasha’s vision",
+    "wT": "Why Rasha",
+    "w1t": "Clear concept",
+    "w1p": "Every visual decision serves the project goal.",
+    "w2t": "Coherent identity",
+    "w2p": "Consistent design across applications.",
+    "w3t": "Attention to detail",
+    "w3p": "From colors and typography to composition and final touches.",
+    "cT": "Contact us",
+    "cP": "For design requests or service enquiries, call or message us on WhatsApp.",
+    "ph": "Call us",
+    "em": "WhatsApp",
+    "foot": "© 2026 Rasha. All rights reserved.",
+    "skipWelcome": "Skip welcome",
+    "topline": "Rasha graphic design and visual identities",
+    "quote": "Enquire",
+    "serviceIntro": "From visual identities to digital content and print.",
+    "routeTitle": "From idea to design",
+    "routeText": "We understand the brief, develop the concept, design and refine it before delivery as agreed.",
+    "menuLabel": "Menu",
+    "dayMode": "Light mode",
+    "nightMode": "Dark mode",
+    "photoNote": "Illustrative design sample",
+    "photosNote": "Illustrative concept designs",
+    "aisleAlt": "Bloom identity concept",
+    "chipsAlt": "Forma campaign concept",
+    "seedsAlt": "Maison packaging concept",
+    "snacksAlt": "Luma identity concept",
+    "branchOneAlt": "Visual identity concept",
+    "branchTwoAlt": "Digital content concept",
+    "skipContent": "Skip to content",
+    "exploreServices": "Explore our services",
+    "viewProducts": "Explore the portfolio",
+    "viewBranches": "Discover our work",
+    "viewImage": "View image",
+    "backTop": "Back to top",
+    "china": "Concept",
+    "palestine": "Execution",
+    "portfolioTitle": "Portfolio"
+  },
+  "zh": {
+    "brand": "Rasha",
+    "n0": "首页",
+    "n1": "关于我们",
+    "n2": "服务",
+    "n3": "项目",
+    "n4": "作品",
+    "n5": "为何选择 Rasha",
+    "n6": "联系我们",
+    "kick": "设计 · 创意 · 品牌",
+    "h1": "平面设计与视觉识别",
+    "hsub": "Rasha 平面设计将创意美感与清晰表达相结合，涵盖视觉识别、数字内容与印刷设计。",
+    "aT": "Rasha 设计",
+    "aP": "一个专注于视觉识别、数字内容与印刷设计的创意空间，从项目构思出发，打造统一的视觉语言。",
+    "s1": "创意领域",
+    "s2": "网站语言",
+    "sT": "我们的服务",
+    "v1t": "品牌视觉识别",
+    "v1p": "标志、颜色、字体与完整的视觉系统。",
+    "v2t": "社交媒体设计",
+    "v2p": "帖子、故事、模板与数字宣传活动。",
+    "v3t": "印刷与包装设计",
+    "v3p": "宣传册、名片、海报与包装概念。",
+    "v4t": "创意方向",
+    "v4p": "创意构思、视觉风格与统一的项目体验。",
+    "pT": "项目与设计",
+    "pP": "用于展示设计领域的概念示例，并非真实客户项目。",
+    "p1": "Bloom 品牌",
+    "p2": "Forma 宣传",
+    "p3": "Maison 包装",
+    "p4": "Luma 品牌",
+    "bT": "创意作品",
+    "bP": "将创意与实际应用结合的设计领域。",
+    "rT": "视觉识别",
+    "ramiTwo": "创意内容",
+    "b1": "设计领域一",
+    "b1p": "标志、品牌识别与完整视觉系统。",
+    "b2": "设计领域二",
+    "b2p": "数字设计、印刷与包装。",
+    "mgr": "Rasha 创意设计",
+    "wT": "为何选择 Rasha",
+    "w1t": "清晰构思",
+    "w1p": "每个视觉决定都服务于项目目标。",
+    "w2t": "统一品牌",
+    "w2p": "不同应用场景保持视觉一致性。",
+    "w3t": "关注细节",
+    "w3p": "从颜色、字体到构图与最终细节。",
+    "cT": "联系我们",
+    "cP": "如需设计或咨询服务，请致电或通过 WhatsApp 联系。",
+    "ph": "致电我们",
+    "em": "WhatsApp",
+    "foot": "© 2026 Rasha。保留所有权利。",
+    "skipWelcome": "跳过欢迎画面",
+    "topline": "Rasha 平面设计与视觉识别",
+    "quote": "咨询",
+    "serviceIntro": "从视觉识别到数字内容与印刷。",
+    "routeTitle": "从构思到设计",
+    "routeText": "了解需求、发展创意、设计与修改，并按约定交付。",
+    "menuLabel": "菜单",
+    "dayMode": "浅色模式",
+    "nightMode": "深色模式",
+    "photoNote": "设计示例",
+    "photosNote": "概念设计示例",
+    "aisleAlt": "Bloom 品牌概念",
+    "chipsAlt": "Forma 宣传概念",
+    "seedsAlt": "Maison 包装概念",
+    "snacksAlt": "Luma 品牌概念",
+    "branchOneAlt": "视觉识别概念",
+    "branchTwoAlt": "数字内容概念",
+    "skipContent": "跳至内容",
+    "exploreServices": "探索我们的服务",
+    "viewProducts": "探索作品集",
+    "viewBranches": "查看创意作品",
+    "viewImage": "查看图片",
+    "backTop": "返回顶部",
+    "china": "构思",
+    "palestine": "执行",
+    "portfolioTitle": "作品集"
+  }
+};
+(() => {
+  const root = document.documentElement;
+  const languageButtons = document.querySelectorAll(".lang button");
+  const localizedText = document.querySelectorAll("[data-i]");
+  const localizedImages = document.querySelectorAll("[data-i-alt]");
+  const nav = document.querySelector("#navigation");
+  const menu = document.querySelector("#menu");
+  const navLinks = [...nav.querySelectorAll("a")];
+  const themeButton = document.querySelector("#themeToggle");
+  const isPortfolio = root.dataset.page === "portfolio";
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    const dark = theme === "dark";
+    const strings = T[root.lang];
+    themeButton.textContent = dark ? "☀" : "☾";
+    themeButton.title = dark ? strings.dayMode : strings.nightMode;
+    themeButton.setAttribute("aria-label", themeButton.title);
+    themeButton.setAttribute("aria-pressed", String(dark));
+    try {
+      localStorage.setItem("rasha-theme", theme);
+    } catch {}
+  }
+
+  let savedTheme = "light";
+  try {
+    if (localStorage.getItem("rasha-theme") === "dark") savedTheme = "dark";
+  } catch {}
+  themeButton.addEventListener("click", () => {
+    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  });
+
+  function setLanguage(language) {
+    const selected = Object.hasOwn(T, language) ? language : "ar";
+    const strings = T[selected];
+    root.lang = selected;
+    root.dir = selected === "ar" ? "rtl" : "ltr";
+    localizedText.forEach((element) => {
+      element.textContent = strings[element.dataset.i] ?? element.textContent;
+    });
+    localizedImages.forEach((image) => {
+      image.alt = strings[image.dataset.iAlt];
+    });
+    languageButtons.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.l === selected),
+      );
+    });
+    menu.setAttribute("aria-label", strings.menuLabel);
+    document.title = isPortfolio
+      ? strings.portfolioTitle + " | " + strings.aT
+      : strings.aT + " | " + strings.topline;
+    document.querySelector('meta[name="description"]').content = isPortfolio
+      ? strings.pP
+      : strings.hsub;
+    setTheme(root.dataset.theme || savedTheme);
+    try {
+      localStorage.setItem("rasha-lang", selected);
+    } catch {}
+  }
+
+  let savedLanguage;
+  try {
+    savedLanguage = localStorage.getItem("rasha-lang");
+  } catch {}
+  setLanguage(savedLanguage);
+  languageButtons.forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.dataset.l));
+  });
+
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+  }
+
+  menu.addEventListener("click", () =>
+    setMenu(!nav.classList.contains("open")),
+  );
+  navLinks.forEach((link) =>
+    link.addEventListener("click", () => setMenu(false)),
+  );
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    const sectionLinks = navLinks.filter((link) =>
+      link.getAttribute("href").startsWith("#"),
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (!current) return;
+        sectionLinks.forEach((link) => {
+          const active = link.hash === "#" + current.target.id;
+          link.classList.toggle("on", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      },
+      { rootMargin: "-30% 0px -55% 0px" },
+    );
+    sectionLinks.forEach((link) =>
+      document.getElementById(link.hash.slice(1)) && observer.observe(document.getElementById(link.hash.slice(1))),
+    );
+  }
+
+  const welcome = document.querySelector("#welcome");
+  const brand = document.querySelector(".brand");
+  const directEntry = !location.hash || location.hash === "#home";
+  if (directEntry && typeof welcome?.showModal === "function") {
+    const reducedMotion = matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    welcome.showModal();
+    const timer = setTimeout(() => welcome.close(), reducedMotion ? 900 : 1900);
+
+    document.querySelector("#skipWelcome").addEventListener("click", () => {
+      welcome.close();
+      brand.focus({ preventScroll: true });
+    });
+    welcome.addEventListener("animationend", (event) => {
+      if (
+        event.target === welcome &&
+        event.animationName === "welcome-screen"
+      ) {
+        welcome.close();
+      }
+    });
+    welcome.addEventListener(
+      "close",
+      () => {
+        clearTimeout(timer);
+        brand.classList.add("brand-ready");
+      },
+      { once: true },
+    );
+  } else {
+    brand.classList.add("brand-ready");
+  }
+
+  const gallery = document.querySelector("#gallery");
+  if (!gallery) return;
+  const galleryImage = gallery.querySelector("img");
+  const galleryCaption = gallery.querySelector("p");
+  document.querySelectorAll(".project-open").forEach((button) => {
+    button.addEventListener("click", () => {
+      const project = button.closest("figure");
+      const image = project.querySelector("img");
+      galleryImage.src = image.src;
+      galleryImage.alt = image.alt;
+      galleryCaption.textContent =
+        project.querySelector("figcaption").textContent;
+      gallery.showModal();
+    });
+  });
+  document
+    .querySelector("#closeGallery")
+    .addEventListener("click", () => gallery.close());
+  gallery.addEventListener("click", (event) => {
+    if (event.target === gallery) gallery.close();
+  });
+})();

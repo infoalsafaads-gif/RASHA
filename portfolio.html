@@ -1,9 +1,219 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5ede5"><meta name="description" content="معرض أعمال رشا: الهويات البصرية، التصميم الرقمي والمطبوعات."><title>الأعمال | Rasha Design Studio</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script></head><body data-page="portfolio"><a class="skip" href="#content" data-t="skip">انتقلي إلى المحتوى</a>
-<header class="header" id="header"><div class="wrap navwrap">
-<a class="brand" href="./" aria-label="Rasha"><span class="brandmark" aria-hidden="true">R<span>.</span></span><span><b>RASHA</b><small>DESIGN STUDIO</small></span></a>
-<nav id="nav" aria-label="Navigation"><a href="./#home" data-t="home">الرئيسية</a><a href="./#about" data-t="about">عن رشا</a><a href="./#services" data-t="services">الخدمات</a><a href="portfolio.html" data-t="work">الأعمال</a><a href="./#process" data-t="process">آلية العمل</a><a href="./#contact" data-t="contact">تواصل</a></nav>
-<div class="navtools"><div class="languages" role="group" aria-label="Language"><button type="button" data-lang="ar" lang="ar">ع</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh">中</button></div><button id="theme" class="iconbtn" type="button" aria-label="الوضع الليلي" aria-pressed="false">☾</button><button id="menu" class="iconbtn mobile-menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="القائمة">☰</button></div></div></header><main id="content"><section class="portfolio-hero wrap"><div class="eyebrow"><span></span><span data-t="workTag">03 / مختارات من المعرض</span></div><h1 data-t="portfolioTitle">معرض الأعمال.</h1><p data-t="portfolioBody">تصفّحي التصاميم حسب نوع المشروع، وافتحي أي عمل للاطلاع على فكرته وتفاصيله.</p><a class="textlink" href="./#contact" data-t="start">ابدئي مشروعك</a></section><section class="section wrap portfolio-section"><p class="sample-note" data-t="sampleNote">الأعمال المعروضة حالياً نماذج تصميم تصورية قابلة للاستبدال بأعمال رشا الفعلية.</p><div class="filters" id="filters" role="group" aria-label="Portfolio filters"></div><div class="projectgrid" id="projectsGrid"></div><noscript><p>يرجى تفعيل JavaScript لعرض معرض الأعمال التفاعلي.</p></noscript></section><section class="portfolio-cta"><div class="wrap"><h2 data-t="contactTitle">مشروعك القادم يبدأ هنا.</h2><a class="button primary" href="./#contact" data-t="start">ابدئي مشروعك</a></div></section></main><footer class="footer"><div class="wrap footgrid"><div><a class="brand" href="./"><span class="brandmark">R<span>.</span></span><span><b>RASHA</b><small>DESIGN STUDIO</small></span></a><p data-t="footerLine">تصميم يحمل فكرة. وهوية تحكي قصة.</p></div><div><h3 data-t="explore">استكشفي</h3><a href="./#about" data-t="about">عن رشا</a><a href="./#services" data-t="services">الخدمات</a><a href="portfolio.html" data-t="work">الأعمال</a></div><div><h3 data-t="contact">تواصل</h3><a href="./#contact" data-t="start">ابدئي مشروعك</a><a href="./#process" data-t="process">آلية العمل</a></div></div><div class="wrap footbase"><span>© <span id="year">2026</span> RASHA DESIGN STUDIO</span><a href="#header" data-t="top">العودة للأعلى ↑</a></div></footer>
-<button class="chat-launch" id="chatLaunch" aria-controls="chat" aria-expanded="false"><span class="chat-dot" aria-hidden="true">✳</span><span data-t="chatTitle">مساعد رشا</span></button>
-<aside class="chat" id="chat" hidden aria-label="Design assistant"><div class="chathead"><div><b data-t="chatTitle">مساعد رشا</b><small data-t="chatLocal">دليل آلي للخدمات · بدون اتصال خارجي</small></div><button class="iconbtn" id="chatClose" type="button" aria-label="Close">×</button></div><div id="chatLog" role="log" aria-live="polite"></div><div class="quick" id="quick"></div><form id="chatForm"><input id="chatInput" type="text" required maxlength="300" autocomplete="off" placeholder="اكتبي سؤالك..." data-ph="ask"><button type="submit" aria-label="Send">↑</button></form></aside>
-<dialog id="projectDialog" class="project-dialog"><button id="closeProject" class="dialog-close" type="button" aria-label="Close">×</button><div id="projectDetail"></div></dialog>
-<div class="toast" id="toast" role="status" hidden></div></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="portfolio">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>رشا | Rasha Design</title>
+    <meta name="description" content="رشا للتصميم الجرافيكي، رؤية إبداعية تجمع بين جمال التصميم ووضوح الرسالة، من الهوية البصرية إلى المحتوى الرقمي والمطبوعات." />
+    <meta name="theme-color" content="#0b1828" />
+    <link rel="canonical" href="https://infoalsafaads-gif.github.io/RASHA/portfolio.html" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/rasha-mark.svg" />
+    <link rel="stylesheet" href="styles.css?v=20" />
+    <link rel="stylesheet" href="corporate.css?v=20" />
+    <script defer src="app.js?v=20"></script>
+    
+    <script defer src="portfolio.js?v=20"></script>
+  </head>
+  <body>
+    
+
+    <a class="skip-link" href="#content" data-i="skipContent"
+      >انتقل إلى المحتوى</a
+    >
+
+    <header id="hd">
+      <div class="topbar">
+        <div>
+          <span data-i="topline"
+            >رشا للتصميم الجرافيكي والهويات البصرية</span
+          >
+          <div class="toplinks">
+            <a dir="ltr" href="tel:+962780970696">+962 7 8097 0696</a
+            ><a dir="ltr" href="https://wa.me/962780970696"
+              >WhatsApp</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="hb">
+        <a class="brand" href="./#home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brandtype">
+            <strong data-i="brand">رشا</strong>
+            <small>RASHA DESIGN STUDIO</small>
+          </span>
+        </a>
+        <nav id="navigation">
+          <a href="./#home" data-i="n0">الرئيسية</a
+          ><a href="./#about" data-i="n1">من نحن</a
+          ><a href="./#services" data-i="n2">خدماتنا</a
+          ><a href="#projects" data-i="n3">مشاريعنا</a
+          ><a href="./#business" data-i="n4">أعمالنا</a
+          ><a href="./#why" data-i="n5">لماذا رشا</a
+          ><a href="./#contact" data-i="n6">تواصل معنا</a>
+        </nav>
+        <a class="nav-cta" href="./#contact" data-i="quote">استفسر</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button data-l="ar">عربي</button><button data-l="en">EN</button
+          ><button data-l="zh">中文</button>
+        </div>
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="الوضع الليلي"
+        >
+          ☾</button
+        ><button
+          id="menu"
+          type="button"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <main id="content" class="portfolio-page"><section id="projects">
+        <div class="in">
+          <div class="section-head">
+            <div>
+              <h2 data-i="pT">مشاريع وتصاميم</h2>
+              <p class="lead" data-i="pP">نماذج تصورية توضح مجالات التصميم وليست أعمال عملاء فعلية.</p>
+            </div>
+          </div>
+          <div
+            class="project-filters"
+            role="group"
+            aria-label="Project categories"
+          >
+            <button
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+              data-x="all"
+            >
+              الكل</button
+            ><button
+              type="button"
+              data-filter="retail"
+              aria-pressed="false"
+              data-x="retail"
+            >
+              هوية بصرية</button
+            ><button
+              type="button"
+              data-filter="food"
+              aria-pressed="false"
+              data-x="food"
+            >
+              تصميم رقمي ومطبوعات
+            </button>
+          </div>
+          <div class="photo-links">
+            <span class="photo-note" data-i="photosNote">الأعمال نماذج تصورية توضيحية</span>
+            <a href="./#contact" data-i="quote">معرض الأعمال</a>
+          </div>
+          <div class="pj">
+            <figure class="pi p1" data-category="retail">
+              <img
+                data-i-alt="نموذج هوية Bloom"
+                src="assets/identity.svg"
+                alt="رفوف مواد غذائية في متجر"
+                width="1600"
+                height="1067"
+                loading="lazy"
+              />
+              <figcaption data-i="p1">هوية Bloom</figcaption>
+              <button type="button" class="project-open" data-i="viewImage">عرض الصورة</button>
+            </figure>
+            <figure class="pi p2" data-category="food">
+              <img
+                data-i-alt="نموذج حملة Forma"
+                src="assets/digital.svg"
+                alt="رقائق بطاطا في وعاء خشبي"
+                width="1400"
+                height="1400"
+                loading="lazy"
+              />
+              <figcaption data-i="p2">حملة Forma</figcaption>
+              <button type="button" class="project-open" data-i="viewImage">عرض الصورة</button>
+            </figure>
+            <figure class="pi p3" data-category="food">
+              <img
+                data-i-alt="نموذج تغليف Maison"
+                src="assets/packaging.svg"
+                alt="وعاء من حب دوار الشمس بقشره"
+                width="1100"
+                height="825"
+                loading="lazy"
+              />
+              <figcaption data-i="p3">تغليف Maison</figcaption>
+              <button type="button" class="project-open" data-i="viewImage">عرض الصورة</button>
+            </figure>
+            <figure class="pi p4" data-category="food">
+              <img
+                data-i-alt="نموذج هوية Luma"
+                src="assets/luma.svg"
+                alt="وعاء يضم رقائق بطاطا وسناكات"
+                width="733"
+                height="1100"
+                loading="lazy"
+              />
+              <figcaption data-i="p4">هوية Luma</figcaption>
+              <button type="button" class="project-open" data-i="viewImage">عرض الصورة</button>
+            </figure>
+          </div>
+        </div>
+      </section></main>
+    <footer>
+      <div class="in footgrid">
+        <div>
+          <strong class="footbrand"
+            ><span class="brand-mark" aria-hidden="true"></span>RASHA DESIGN</strong
+          >
+          <p data-i="hsub">رشا للتصميم الجرافيكي، رؤية إبداعية تجمع بين جمال التصميم ووضوح الرسالة، من الهوية البصرية إلى المحتوى الرقمي والمطبوعات.</p>
+        </div>
+        <div>
+          <strong data-i="n2">خدماتنا</strong
+          ><a href="./#services" data-i="v1t">تصميم الهوية البصرية</a
+          ><a href="./#services" data-i="v2t">تصميم السوشال ميديا</a
+          ><a href="./#business" data-i="v4t">الاتجاه الإبداعي</a>
+        </div>
+        <div>
+          <strong data-i="n3">مشاريعنا</strong
+          ><a href="./#business" data-i="rT">الهويات البصرية</a
+          ><a href="portfolio.html#projects" data-i="p2">حملة Forma</a
+          ><a href="portfolio.html#projects" data-i="p3">تغليف Maison</a>
+        </div>
+        <div>
+          <strong data-i="n6">تواصل معنا</strong
+          ><a dir="ltr" href="tel:+962780970696">+962 7 8097 0696</a
+          ><a dir="ltr" href="https://wa.me/962780970696"
+            >WhatsApp</a
+          ><a href="./#home" data-i="n0">الرئيسية</a>
+        </div>
+      </div>
+      <div class="in footbottom">
+        <span data-i="foot">© 2026 رشا. جميع الحقوق محفوظة.</span
+        ><a href="./#home" data-i="backTop">العودة للأعلى</a>
+      </div>
+    </footer>
+    <dialog id="gallery" aria-labelledby="gallery-caption">
+      <button id="closeGallery" type="button" aria-label="Close">×</button
+      ><img alt="" id="gallery-image" />
+      <p id="gallery-caption"></p>
+      <span class="photo-note" data-i="photoNote">نموذج تصميم توضيحي</span>
+    </dialog>
+    </body>
+</html>
