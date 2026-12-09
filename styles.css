@@ -150,9 +150,9 @@ nav a,
   flex: none;
   display: block;
   inline-size: 2.8rem;
-  aspect-ratio: 330 / 199;
+  aspect-ratio: 404 / 302;
   background: var(--mark-palette) 0 50% / 230% 100%;
-  mask: url(assets/al-safa-mark.svg) center / contain no-repeat;
+  mask: url(assets/rasha-mark.svg) center / contain no-repeat;
 }
 .brand .brand-mark {
   transition:
@@ -268,20 +268,20 @@ nav a.on {
   padding-block: clamp(4.5rem, 9vw, 9rem) 7rem;
 }
 .hero::after,
-.studio-photo,
+.port-photo,
 .hero-alt {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
 }
-.studio-photo,
+.port-photo,
 .hero-alt {
   background: center 55% / cover no-repeat;
   transition: opacity 0.45s ease;
 }
-.studio-photo {
-  background-image: url(assets/hero-creative.webp);
+.port-photo {
+  background-image: url(https://images.pexels.com/photos/19969195/pexels-photo-19969195.jpeg?auto=compress&cs=tinysrgb&w=2000);
 }
 .hero-alt {
   opacity: 0;
@@ -290,8 +290,8 @@ nav a.on {
 .hero[data-slide="2"] .hero-alt {
   opacity: 1;
 }
-.hero[data-slide="1"] .studio-photo,
-.hero[data-slide="2"] .studio-photo {
+.hero[data-slide="1"] .port-photo,
+.hero[data-slide="2"] .port-photo {
   opacity: 0;
 }
 .hero::after {
@@ -505,7 +505,7 @@ p {
   min-width: 0;
   margin: 0;
 }
-.studiophoto {
+.tradephoto {
   aspect-ratio: 1.37;
   object-fit: cover;
   width: 100%;
@@ -667,6 +667,98 @@ main > section.routeband {
 .section-head > .photo-note {
   margin-top: 0.4rem;
 }
+.photo-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  margin-bottom: 0.85rem;
+}
+.photo-links a {
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.1rem 0 1.5rem;
+}
+.project-filters button {
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-height: 2.75rem;
+}
+.project-filters button[aria-pressed="true"] {
+  background: var(--deep);
+  color: #fff;
+  border-color: var(--deep);
+  box-shadow: inset 0 -2px var(--gold);
+}
+.pj {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.pi {
+  display: grid;
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 1.36;
+  margin: 0;
+  background: var(--deep);
+  color: white;
+  overflow: hidden;
+}
+.pi img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.pi.p4 img {
+  object-position: center 26%;
+}
+.pi:hover img,
+.pi:focus-within img {
+  transform: scale(1.025);
+}
+.pi figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #0b1828);
+  padding: 3rem 1rem 1rem;
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  font-weight: 800;
+  padding-inline-end: 8rem;
+  pointer-events: none;
+}
+.project-open {
+  color: var(--deep);
+  background: var(--gold);
+  border: 0;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  position: absolute;
+  inset: auto auto 1rem 1rem;
+}
+[dir="ltr"] .project-open {
+  inset: auto 1rem 1rem auto;
+}
+.project-open:hover {
+  background: #f2d59b;
+}
+
 .br,
 .wy,
 .cb {
@@ -694,12 +786,22 @@ main > section.routeband {
   overflow: hidden;
   background: var(--deep);
 }
+/* Both windows show 365 × 334 pixels of the same 900 × 1272 source. */
 .branch-photo img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: calc(900 / 365 * 100%);
+  max-width: none;
+  height: auto;
+  left: calc(var(--crop-x) * -100% / 365);
+  top: calc(var(--crop-y) * -100% / 334);
+}
+.branch-photo-first {
+  --crop-x: 482;
+  --crop-y: 635;
+}
+.branch-photo-second {
+  --crop-x: 53;
+  --crop-y: 628;
 }
 .branch-copy {
   min-width: 0;
@@ -1039,8 +1141,8 @@ dialog p {
       #0b18285e 100%
     );
   }
-  .studio-photo {
-    background-image: url(assets/hero-creative-small.webp);
+  .port-photo {
+    background-image: url(https://images.pexels.com/photos/19969195/pexels-photo-19969195.jpeg?auto=compress&cs=tinysrgb&w=1000);
     background-position: 32% center;
   }
 
@@ -1066,6 +1168,12 @@ dialog p {
   .wy,
   .cb {
     grid-template-columns: 1fr;
+  }
+  .pj {
+    grid-template-columns: 1fr;
+  }
+  .pi {
+    aspect-ratio: 1.2;
   }
   .routegraphic {
     min-height: 7rem;
@@ -1126,10 +1234,5 @@ dialog p {
   }
 }
 
-/* Source layout retained; service-specific image crops and links. */
-.studiophoto { object-position: center 60%; }
-#video .service-photo { object-position: center 66%; }
-.section-more { margin: 1.5rem 0 0; }
-.service-copy .text-link + .text-link { margin-top: .7rem; }
-.branch-copy .text-link { display: inline-block; margin-top: 1rem; }
-.chat-foot { flex-wrap: wrap; }
+/* Adaptations for independent illustrative photos and service request. */
+.branch-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}.service-request{border:1px solid var(--line);padding:clamp(1rem,4vw,2.5rem);background:var(--paper);display:grid;gap:1.5rem}.service-request fieldset{margin:0;padding:0;border:0;min-width:0}.service-request legend{font-weight:800;margin-bottom:1rem}.request-choices,.request-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.request-choice{display:flex;gap:.7rem;align-items:center;min-height:3rem;background:var(--surface);border:1px solid var(--line);padding:.7rem;cursor:pointer}.request-choice:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.request-choice input{accent-color:var(--accent);width:1.15rem;height:1.15rem;flex:none}.request-grid label{display:grid;gap:.35rem;font-weight:700}.request-grid input,.request-grid textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.75rem;font:inherit;border-radius:0}.request-grid textarea{resize:vertical}.request-grid .wide{grid-column:1/-1}.service-request .btn{justify-self:start}.service-request pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);padding:1rem;color:var(--ink)}#requestError{color:var(--accent);font-weight:800}.chat-privacy{margin:0;padding:0 .85rem;font-size:.75rem;color:var(--muted)}.detail-page .svc{padding-block:var(--section-space)}@media(max-width:620px){.request-grid,.request-choices{grid-template-columns:1fr}.request-grid .wide{grid-column:auto}.service-request .btn{width:100%}}
