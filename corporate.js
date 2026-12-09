@@ -18,7 +18,7 @@
 
 
 function intent(q){const x=String(q).toLowerCase();if(/سعر|أسعار|تكلف|price|cost|budget|价格/.test(x))return "price";if(/واتس|whatsapp|联系|رقم|هاتف|اتصل|phone|contact|تواصل/.test(x))return "contact";if(/طلب|كيف|request|process|流程|需求/.test(x))return "request";if(/خدم|شعار|تصميم|هوية|service|logo|design|服务|设计/.test(x))return "services";return "unknown"}
-function answer(q,l=questionLanguage(q)){const k=intent(q),t=T[l],{phone,mail,wa}=contacts();if(k==="services")return l==="en"?"Graphic design · Web development · UI/UX · Digital marketing · Video editing · Visual identity":"التصميم الجرافيكي · تطوير المواقع · UI/UX · التسويق الإلكتروني · الفيديو والمونتاج · الهويات البصرية";if(k==="request")return t.requestIntro+" https://rasha-portfolio.vercel.app/#request";if(k==="contact")return t.cP+" "+phone+" | "+wa+" | "+mail;if(k==="price")return ({ar:"السعر يعتمد على تفاصيل المشروع. للاستفسار:",en:"Pricing depends on the project brief. Enquire:",zh:"价格取决于项目需求，请联系："})[l]+" "+wa;return t.cP+" "+wa}
+function answer(q,l=questionLanguage(q)){const k=intent(q),t=T[l],{phone,mail,wa}=contacts();if(k==="services")return l==="en"?"Graphic design · Web development · UI/UX · Digital marketing · Video editing · Visual identity":"التصميم الجرافيكي · تطوير المواقع · UI/UX · التسويق الإلكتروني · الفيديو والمونتاج · الهويات البصرية";if(k==="request")return t.requestIntro+" https://rasha-portfolio-one.vercel.app/#request";if(k==="contact")return t.cP+" "+phone+" | "+wa+" | "+mail;if(k==="price")return ({ar:"السعر يعتمد على تفاصيل المشروع. للاستفسار:",en:"Pricing depends on the project brief. Enquire:",zh:"价格取决于项目需求，请联系："})[l]+" "+wa;return t.cP+" "+wa}
   const labels = {
     ar: {
       prev: "الشريحة السابقة",

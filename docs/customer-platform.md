@@ -41,7 +41,7 @@
 
 ### الإعداد الإداري اللازم لتفعيل الطرق الخارجية
 
-في مشروع Supabase الحالي، تحقق من Site URL بأنه `https://rasha-portfolio.vercel.app` واسمح بالعودة إلى `https://rasha-portfolio.vercel.app/account/` (وعنوان www فقط إذا كان مستخدمًا). ضبط معاينة مستقلة اختياري؛ لا توسّع قائمة عناوين العودة إلى نطاقات عامة.
+في مشروع Supabase الحالي، تحقق من Site URL بأنه `https://rasha-portfolio-one.vercel.app` واسمح بالعودة إلى `https://rasha-portfolio-one.vercel.app/account/` (وعنوان www فقط إذا كان مستخدمًا). ضبط معاينة مستقلة اختياري؛ لا توسّع قائمة عناوين العودة إلى نطاقات عامة.
 
 Facebook يحتاج تطبيق Meta وApp ID وApp Secret وإذنَي public_profile وemail. عنوان callback هو `https://iawwfshlwoyoflcxzfkv.supabase.co/auth/v1/callback`. فعّل Manual Linking لربط حساب موجود. أدخل الأسرار في إعدادات المزوّد فقط؛ لا تضعها في GitHub أو JavaScript أو المحادثة.
 

@@ -94,7 +94,7 @@ test('Provider errors reject honestly and missing catalog data stays unavailable
 
 async function uiHarness(options={}) {
   const old=options.floatingOnly ? '' : '<button id="chatToggle" type="button">Footer assistant</button>';
-  const dom=new JSDOM('<!doctype html><html lang="en"><body>'+old+'<button data-assistant-open type="button">Floating assistant</button><section id="chatPanel" role="dialog" hidden><small id="chatStatus"></small><button id="chatClose" type="button">Close</button><div id="chatMessages" role="log"></div><form id="chatForm"><input id="chatInput"><button type="submit">Send</button></form><p class="chat-note" data-en="Old notice"></p></section></body></html>',{url:'https://rasha-portfolio.vercel.app/',runScripts:'outside-only',pretendToBeVisual:true});
+  const dom=new JSDOM('<!doctype html><html lang="en"><body>'+old+'<button data-assistant-open type="button">Floating assistant</button><section id="chatPanel" role="dialog" hidden><small id="chatStatus"></small><button id="chatClose" type="button">Close</button><div id="chatMessages" role="log"></div><form id="chatForm"><input id="chatInput"><button type="submit">Send</button></form><p class="chat-note" data-en="Old notice"></p></section></body></html>',{url:'https://rasha-portfolio-one.vercel.app/',runScripts:'outside-only',pretendToBeVisual:true});
   const w=dom.window;
   const state={user:options.user ? {id:options.user} : null,context:snapshot(),calls:[],writes:[],resets:0,storageAccess:0};
   const storage={getItem(){state.storageAccess++;throw Error('Chat must not read local storage.');},setItem(){state.storageAccess++;throw Error('Chat must not write local storage.');},removeItem(){state.storageAccess++;throw Error('Chat must not touch local storage.');}};

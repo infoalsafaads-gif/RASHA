@@ -15,7 +15,7 @@ function setup(role='owner'){
   let failServices=false;
   const requests=[{id:'e68b5b9f-3875-4d0e-91d9-0578de054591',name:'عميل تجريبي',phone:'0590000000',email:'test@example.invalid',services:['تصميم'],details:'بيانات اختبار فقط',status:'new',created_at:'2026-12-06T10:00:00Z'}];
   const service={id:'e9c7c9f6-394f-487a-88cf-e9ee575d1dbc',title:'خدمة اختبار',description:'وصف الخدمة',category:'design',pricing_mode:'quote',price:null,currency:'ILS',is_active:true,personal_visible:true,billing_period:'one_time'};
-  const dom=new JSDOM(source,{url:'https://rasha-portfolio.vercel.app/admin/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+  const dom=new JSDOM(source,{url:'https://rasha-portfolio-one.vercel.app/admin/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
     w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
     w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};

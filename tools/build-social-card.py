@@ -116,7 +116,7 @@ def main() -> None:
 
         draw.line(box(65, 533, 1135, 533), fill="#d94f49", width=unit(1))
         draw.rounded_rectangle(box(65, 550, 285, 589), radius=unit(20), fill=COLORS["ink"])
-        draw.text(box(175, 560), "rasha-portfolio.vercel.app", font=latin(18), fill=COLORS["warm_white"], anchor="mt")
+        draw.text(box(175, 560), "rasha-portfolio-one.vercel.app", font=latin(18), fill=COLORS["warm_white"], anchor="mt")
         # Draw the middle-dot separators as circles; the Arabic font subset does
         # not contain U+00B7. This preserves the exact visual service-label order.
         footer_font = arabic(24, "regular")

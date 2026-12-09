@@ -291,7 +291,9 @@
     try {
       if (!window.supabase?.createClient) throw authError('sdk_unavailable','Authentication could not load. Refresh the page and try again.');
       const accountPath = window.location.pathname.replace(/\/+$/, '') === '/account';
-      const invite = accountPath ? new URLSearchParams(window.location.hash.slice(1)).get('invite_token') : null;
+      const fragment = new URLSearchParams(window.location.hash.slice(1));
+      const invite = accountPath ? fragment.get('invite_token') : null;
+      const nativeInvite = accountPath && fragment.get('type') === 'invite';
       if (invite) window.history.replaceState(null, '', window.location.pathname + window.location.search);
       const next = new URLSearchParams(window.location.search).get('next');
       if (next) rememberNext(next);
@@ -321,6 +323,7 @@
       if (session) {
         const verified = throwIfError(await client.auth.getUser());
         state.user = verified.user;
+        if (nativeInvite) state.recovery = true;
         await loadProfile();
       }
     } catch (error) {

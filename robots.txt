@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /qa/
-Sitemap: https://rasha-portfolio.vercel.app/sitemap.xml
+Sitemap: https://rasha-portfolio-one.vercel.app/sitemap.xml
