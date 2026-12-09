@@ -41,13 +41,13 @@ test('Exact logo and workspace chrome load without any pre-login data access',as
   const h=setup();t.after(h.close);
   assert.equal(h.calls.length,0);
   assert.equal(h.d.querySelectorAll('.brand-mark svg').length,0);
-  for(const image of h.d.querySelectorAll('.studio-original-logo'))assert.equal(image.getAttribute('src'),'/assets/rasha-mark.jpg');
+  for(const image of h.d.querySelectorAll('.studio-original-logo'))assert.equal(image.getAttribute('src'),'/assets/rashfa-mark.jpg');
   h.w.SafaStudioUI.openCommands();assert.equal(h.d.querySelector('#studioCommandDialog').open,false);
   assert.equal(h.d.querySelector('.studio-mobile-dock').hidden,true);
   await h.login();assert.equal(h.d.querySelectorAll('.stat').length,4);
   assert.equal(h.d.querySelector('[data-customer-total]').textContent,'3');
   assert.match(h.d.querySelector('[data-studio-new-requests]').textContent,/2 طلب جديد/);
-  assert.equal(h.d.querySelector('.studio-hero-logo img').getAttribute('src'),'/assets/rasha-mark.jpg');
+  assert.equal(h.d.querySelector('.studio-hero-logo img').getAttribute('src'),'/assets/rashfa-mark.jpg');
   assert.equal(h.d.querySelector('#content').getAttribute('aria-busy'),'false');
   assert.equal(h.d.querySelector('#studioViewStatus').dataset.state,'ready');
   assert.equal(h.errors.length,0);

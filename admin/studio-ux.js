@@ -8,7 +8,7 @@
   const top = document.querySelector('.top');
   if (!app || !content || !nav || !top) return;
 
-  const LOGO = '/assets/rasha-mark.jpg';
+  const LOGO = '/assets/rashfa-mark.jpg';
   const paths = {
     search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
     overview:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',

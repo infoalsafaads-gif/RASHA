@@ -152,7 +152,7 @@ nav a,
   inline-size: 2.8rem;
   aspect-ratio: 404 / 302;
   background: var(--mark-palette) 0 50% / 230% 100%;
-  mask: url(assets/rasha-mark.svg) center / contain no-repeat;
+  mask: url(assets/rashfa-mark.jpg) center / contain no-repeat;
 }
 .brand .brand-mark {
   transition:

@@ -91,7 +91,7 @@ def main() -> None:
         card.alpha_composite(Image.open(art_path).convert("RGBA"), (unit(69), unit(100)))
 
         logo_path = scratch / "symbol.png"
-        render_svg(ROOT / "assets" / "rasha-symbol.svg", logo_path, unit(62), unit(40))
+        render_svg(ROOT / "assets" / "rashfa-mark.jpg", logo_path, unit(62), unit(40))
         card.alpha_composite(Image.open(logo_path).convert("RGBA"), (unit(65), unit(59)))
 
         draw = ImageDraw.Draw(card)
@@ -131,7 +131,7 @@ def main() -> None:
                 draw.ellipse((cursor - unit(1.8), unit(563.2), cursor + unit(1.8), unit(566.8)), fill=COLORS["ink"])
                 cursor -= unit(17)
 
-        output = ROOT / "assets" / "rasha-social.png"
+        output = ROOT / "assets" / "rashfa-social.png"
         card.convert("RGB").resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS).save(
             output, format="PNG", optimize=True
         )

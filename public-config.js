@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const base = 'https://iawwfshlwoyoflcxzfkv.supabase.co/rest/v1/';
   const key = 'sb_publishable_gGr8wYLUIatZgptnc3Qw4g_35Pb4JbA';
-  const defaults = {contact_phone: '', contact_email: '', whatsapp_number: '', brand_accent: '#ff5e52'};
+  const defaults = {contact_phone: '+962780970696', contact_email: '', whatsapp_number: '962780970696', facebook_url: 'https://www.facebook.com/p/Rashfa-Group-61593532286359/', brand_accent: '#ff5e52'};
   const supported = ['profile_name','profile_name_en','profile_location','profile_location_en','profile_photo_url','hero_title','hero_title_en','hero_description','hero_description_en','about_text','about_text_en','tool_design','tool_motion','tool_ai','contact_phone','contact_email','whatsapp_number','facebook_url','instagram_url','behance_url','linkedin_url','youtube_url','brand_accent'];
   const settings = {...defaults};
   window.SafaConfig = settings;
@@ -42,11 +42,12 @@
     });
     const portrait = profilePhoto(settings.profile_photo_url);
     for (const [node, fallback] of photos) node.setAttribute('src', portrait || fallback);
-    const contactPhone = phone(settings.contact_phone);
+    const contactPhone = phone(settings.contact_phone) || defaults.contact_phone;
     const contactEmail = email(settings.contact_email);
-    const whatsapp = (phone(settings.whatsapp_number) || '').replace(/^\+/, '');
+    const whatsapp = (phone(settings.whatsapp_number) || defaults.whatsapp_number).replace(/^\+/, '');
     settings.whatsapp_number = whatsapp;
     const contacts = {
+      facebook: [social(settings.facebook_url, ['facebook.com', 'fb.com']) || defaults.facebook_url],
       phone: contactPhone && ['tel:' + contactPhone, contactPhone],
       email: contactEmail && ['mailto:' + contactEmail, contactEmail],
       whatsapp: whatsapp && ['https://wa.me/' + whatsapp],
